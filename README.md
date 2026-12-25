@@ -12,9 +12,16 @@ TGV (Train à Grande Vitesse) is France's high-speed rail network operated by SN
 
 A Random Forest model trained on 7 years of SNCF open data (2018-2025) predicts the percentage of trains arriving on time for a given route, month, and service type.
 
-**Model accuracy:**
-- MAE: 3.58 percentage points
-- R²: 0.52
+**Model accuracy** (MAE in percentage points, lower is better):
+
+| Evaluation | Random Forest | Per-route average |
+|---|---|---|
+| Random split | MAE 3.58, R² 0.52 | MAE 4.46, R² 0.28 |
+| Train 2018-2023, test 2024-2025 | MAE 4.11, R² 0.14 | MAE 3.67, R² 0.33 |
+
+The random split mixes past and future months, so it overstates how well the model forecasts. On later months it has never seen, the model is currently less accurate than each route's past average. Treat the app's predictions as indicative; beating that average is the next goal.
+
+Reproduce these figures with `python -m src.evaluate`.
 
 ## Features
 
@@ -34,6 +41,8 @@ cd sncf-delay-predictor
 pip install -r requirements.txt
 streamlit run app.py
 ```
+
+Run the tests with `python -m unittest`.
 
 ## Data
 
